@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tanmay Mutalikdesai | Clinical Investigator & Biomedical AI Builder</title>
+  <meta name="description" content="Academic & Biomedical AI Portfolio of Tanmay Mutalikdesai — MBBS Student at JNMC, KAHER; Lead Developer of Cac-prescreen; KAHER VC Grant & ICMR-STS Fellow; TU Dresden Research Fellow." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23060913'/%3E%3Crect x='3' y='3' width='58' height='58' rx='11' fill='none' stroke='%23D4AF37' stroke-width='2.5'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia, serif' font-weight='bold' font-size='26' fill='%23D4AF37'%3EMD%3C/text%3E%3C/svg%3E" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#060913',
+            slateDeep: '#0D1323',
+            cardBg: 'rgba(15, 23, 42, 0.65)',
+            gold: '#D4AF37',
+            goldLight: '#F3E5AB',
+            cyanMed: '#38BDF8',
+            emeraldMed: '#34D399'
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #060913;
+      color: #E2E8F0;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+    .glass-panel {
+      background: rgba(13, 19, 35, 0.72);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(212, 175, 55, 0.16);
+    }
+    .glass-card {
+      background: linear-gradient(145deg, rgba(17, 25, 46, 0.82), rgba(9, 13, 26, 0.92));
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+    }
+    .glass-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(212, 175, 55, 0.45);
+      box-shadow: 0 18px 40px -15px rgba(212, 175, 55, 0.15);
+    }
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #F3E5AB 0%, #D4AF37 50%, #AA8220 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: scrollMarquee 36s linear infinite;
+    }
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+    @keyframes scrollMarquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .pill-active {
+      background: rgba(212, 175, 55, 0.16);
+      border-color: #D4AF37;
+      color: #F3E5AB;
+    }
+    canvas#heroField {
+      touch-action: none;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-gold/30 selection:text-goldLight">
+
+  <!-- Top Navigation -->
+  <header class="fixed top-0 inset-x-0 z-50 glass-panel border-b border-gold/15">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="#top" class="flex items-center gap-3 group">
+        <span class="w-9 h-9 rounded-lg border border-gold/60 bg-obsidian flex items-center justify-center font-serif font-bold text-gold text-lg tracking-wider group-hover:bg-gold group-hover:text-obsidian transition">
+          MD
+        </span>
+        <div>
+          <span class="block font-semibold text-sm sm:text-base tracking-tight text-white">Tanmay Mutalikdesai</span>
+          <span class="block font-mono text-[10px] uppercase tracking-widest text-gold/80">JNMC &middot; KAHER &middot; Biomedical AI</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-xs font-mono uppercase tracking-wider text-slate-300">
+        <a href="#research" class="hover:text-gold transition">Research &amp; AI</a>
+        <a href="#workbench" class="hover:text-gold transition">Cac-prescreen Demo</a>
+        <a href="#honours" class="hover:text-gold transition">Grants &amp; Honours</a>
+        <a href="#governance" class="hover:text-gold transition">Mentorship</a>
+      </nav>
+
+      <a href="#contact" class="px-3.5 py-1.5 rounded-full border border-gold/50 bg-gold/10 text-goldLight font-mono text-xs hover:bg-gold hover:text-obsidian transition">
+        Collaborate
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero Section with Interactive 3D Neural-Cardiac Particle Field -->
+  <section id="top" class="relative pt-24 pb-16 lg:pt-32 lg:pb-24 overflow-hidden">
+    <div class="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_72%_35%,rgba(56,189,248,0.09),transparent_48%),radial-gradient(circle_at_25%_20%,rgba(212,175,55,0.08),transparent_42%)]"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+        <!-- Left Dossier Column -->
+        <div class="lg:col-span-6 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-emeraldMed/30 bg-emeraldMed/10 text-emeraldMed font-mono text-xs">
+            <span class="w-2 h-2 rounded-full bg-emeraldMed animate-pulse"></span>
+            PHASE II MBBS &middot; LEAD INVESTIGATOR &amp; AI DEVELOPER
+          </div>
+
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.08] tracking-tight text-white">
+            Translational <span class="gold-gradient-text">Cardiopulmonary AI</span> &amp; Clinical Neurophysiology.
+          </h1>
+
+          <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
+            Building open-source computational cardiology pipelines—led by <strong class="text-white font-semibold">Cac-prescreen</strong>, turning routine non-gated chest CTs into automated coronary calcium and 10-biomarker preventive checkups at Jawaharlal Nehru Medical College (JNMC), KAHER.
+          </p>
+
+          <!-- Key Impact Metrics -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+            <div class="glass-card rounded-xl p-3.5">
+              <div class="font-mono text-xl sm:text-2xl font-bold text-gold">7+</div>
+              <div class="text-[11px] text-slate-400 mt-0.5 leading-snug">Best Oral Presentation Awards</div>
+            </div>
+            <div class="glass-card rounded-xl p-3.5">
+              <div class="font-mono text-xl sm:text-2xl font-bold text-cyanMed">30k+</div>
+              <div class="text-[11px] text-slate-400 mt-0.5 leading-snug">CT Slices Validated in Pilot</div>
+            </div>
+            <div class="glass-card rounded-xl p-3.5">
+              <div class="font-mono text-xl sm:text-2xl font-bold text-emeraldMed">&lt;45s</div>
+              <div class="text-[11px] text-slate-400 mt-0.5 leading-snug">Automated Scan Triage Time</div>
+            </div>
+            <div class="glass-card rounded-xl p-3.5">
+              <div class="font-mono text-xl sm:text-2xl font-bold text-goldLight">4</div>
+              <div class="text-[11px] text-slate-400 mt-0.5 leading-snug">Competitive Grants &amp; Fellowships</div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <a href="#workbench" class="px-5 py-3 rounded-xl bg-gold text-obsidian font-semibold text-sm hover:bg-goldLight transition shadow-lg shadow-gold/20">
+              Launch Cac-prescreen Sandbox
+            </a>
+            <a href="#honours" class="px-5 py-3 rounded-xl border border-slate-700 bg-slateDeep/80 text-slate-200 font-medium text-sm hover:border-gold/50 hover:text-white transition">
+              View Grants &amp; Honours
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Interactive 3D Particle & Neural-Cardiac Pulse Field -->
+        <div class="lg:col-span-6">
+          <div class="glass-panel rounded-2xl p-3 sm:p-4 border border-gold/25 shadow-2xl relative">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 px-1 border-b border-slate-800/80">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-cyanMed animate-ping"></span>
+                <span class="font-mono text-[11px] uppercase tracking-wider text-slate-300">
+                  Interactive Bioluminescent Field &middot; <span id="hudModeLabel" class="text-gold">NEURAL MESH</span>
+                </span>
+              </div>
+              <span id="hudTelemetry" class="font-mono text-[11px] text-cyanMed">NODES: 96 &middot; SYNAPSE: ACTIVE</span>
+            </div>
+
+            <div class="relative w-full h-[340px] sm:h-[390px] rounded-xl overflow-hidden bg-[#04070f] my-2.5 border border-slate-800/70">
+              <canvas id="heroField" class="w-full h-full block cursor-crosshair"></canvas>
+              <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between pointer-events-none text-[10px] font-mono text-slate-400 bg-obsidian/75 backdrop-blur-md px-3 py-1.5 rounded-lg border border-slate-800">
+                <span>MOVE CURSOR TO ATTRACT &middot; CLICK / TAP FOR SHOCKWAVE</span>
+                <span id="hudWaveCount" class="text-emeraldMed">PULSES: 0</span>
+              </div>
+            </div>
+
+            <!-- Interactive Mode Controls -->
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+              <div class="flex items-center gap-2">
+                <button type="button" id="btnModeNeural" class="px-3 py-1.5 rounded-lg border text-xs font-mono transition pill-active">
+                  Neural Field
+                </button>
+                <button type="button" id="btnModeCardiac" class="px-3 py-1.5 rounded-lg border border-slate-700 text-slate-300 text-xs font-mono hover:border-gold/50 transition">
+                  Cardiac Pulse
+                </button>
+              </div>
+              <button type="button" id="btnTriggerWave" class="px-3.5 py-1.5 rounded-lg bg-cyanMed/15 border border-cyanMed/40 text-cyanMed text-xs font-mono hover:bg-cyanMed hover:text-obsidian transition">
+                ⚡ Trigger Shockwave
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Scrolling Credentials Marquee -->
+  <div class="border-y border-gold/15 bg-slateDeep/60 py-3 overflow-hidden">
+    <div class="marquee-track font-mono text-xs tracking-wider text-slate-300 flex items-center gap-10">
+      <span>★ KAHER VICE-CHANCELLOR'S UNDERGRADUATE RESEARCH GRANT</span>
+      <span class="text-gold">&bull;</span>
+      <span>★ ICMR SHORT-TERM STUDENTSHIP FELLOW (STS2026-18160)</span>
+      <span class="text-gold">&bull;</span>
+      <span>★ TU DRESDEN RESEARCH FELLOWSHIP (PROF. STEPHAN BORNSTEIN, GERMANY)</span>
+      <span class="text-gold">&bull;</span>
+      <span>★ MEDENGAGE SCHOLARSHIP AWARDEE</span>
+      <span class="text-gold">&bull;</span>
+      <span>★ 7+ BEST ORAL PRESENTATION AWARDS (VEDAM 2026, 10TH IDS PUNE, JSS)</span>
+      <span class="text-gold">&bull;</span>
+      <span>★ 3RD PRIZE POSTER — 54TH ANNUAL CONFERENCE OF RSSDI 2026</span>
+      <span class="text-gold">&bull;</span>
+      <span>★ KAHER VICE-CHANCELLOR'S UNDERGRADUATE RESEARCH GRANT</span>
+      <span class="text-gold">&bull;</span>
+      <span>★ ICMR SHORT-TERM STUDENTSHIP FELLOW (STS2026-18160)</span>
+      <span class="text-gold">&bull;</span>
+      <span>★ TU DRESDEN RESEARCH FELLOWSHIP (PROF. STEPHAN BORNSTEIN, GERMANY)</span>
+      <span class="text-gold">&bull;</span>
+      <span>★ MEDENGAGE SCHOLARSHIP AWARDEE</span>
+      <span class="text-gold">&bull;</span>
+      <span>★ 7+ BEST ORAL PRESENTATION AWARDS (VEDAM 2026, 10TH IDS PUNE, JSS)</span>
+      <span class="text-gold">&bull;</span>
+      <span>★ 3RD PRIZE POSTER — 54TH ANNUAL CONFERENCE OF RSSDI 2026</span>
+    </div>
+  </div>
+
+  <!-- Core Research & Biomedical Engineering Portfolio -->
+  <section id="research" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+      <div>
+        <span class="font-mono text-xs uppercase tracking-widest text-gold">Translational Pipeline</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mt-1">Active Research &amp; Clinical AI Systems</h2>
+      </div>
+      <p class="text-slate-400 text-sm max-w-md">
+        Bridging computational imaging, autonomic neurophysiology, and scalable maternal-child triage in low-resource clinical environments.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-6">
+      <!-- Project 1 -->
+      <article class="glass-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <span class="px-2.5 py-1 rounded-md bg-gold/15 border border-gold/30 font-mono text-[11px] text-goldLight">
+              COMPUTATIONAL CARDIOLOGY &middot; PYTHON / SIMPLEITK
+            </span>
+            <span class="font-mono text-xs text-emeraldMed">PROTOTYPE VALIDATED</span>
+          </div>
+          <h3 class="font-serif text-2xl font-bold text-white mb-2">
+            Cac-prescreen: Opportunistic Agatston &amp; 10-Biomarker Chest CT Pipeline
+          </h3>
+          <p class="text-slate-300 text-sm leading-relaxed mb-4">
+            Automated Python pre-screening pipeline ingesting routine non-gated chest CT DICOM series to quantify motion-aware coronary artery calcium (Agatston score) alongside 10 aortic, pulmonary, bone density, and cardiometabolic biomarkers in under 45 seconds.
+          </p>
+        </div>
+        <div class="pt-4 border-t border-slate-800/90 flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-slate-400">
+          <span>30,000+ Slices Tested &middot; 89–95% Pilot Concordance</span>
+          <span class="text-gold">JNMC Radiology + Cardiology</span>
+        </div>
+      </article>
+
+      <!-- Project 2 -->
+      <article class="glass-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <span class="px-2.5 py-1 rounded-md bg-cyanMed/15 border border-cyanMed/30 font-mono text-[11px] text-cyanMed">
+              NEUROPHYSIOLOGY &middot; ICMR-STS &amp; KAHER VC GRANT
+            </span>
+            <span class="font-mono text-xs text-goldLight">N = 100 COHORT</span>
+          </div>
+          <h3 class="font-serif text-2xl font-bold text-white mb-2">
+            Psychophysiological &amp; Neuro-Cognitive Profiling in Type 2 Diabetes Mellitus
+          </h3>
+          <p class="text-slate-300 text-sm leading-relaxed mb-4">
+            Dual-funded comparative clinical investigation evaluating heart rate variability (BIOPAC MP150 / AcqKnowledge 5.0) and computerized executive attention tasks (PsyToolkit PVT, Flanker, Stop-Signal) as early markers of autonomic dysregulation and cognitive decline.
+          </p>
+        </div>
+        <div class="pt-4 border-t border-slate-800/90 flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-slate-400">
+          <span>Guide: Dr. Nirmala S. Anand</span>
+          <span class="text-cyanMed">STS2026-18160</span>
+        </div>
+      </article>
+
+      <!-- Project 3 -->
+      <article class="glass-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <span class="px-2.5 py-1 rounded-md bg-emeraldMed/15 border border-emeraldMed/30 font-mono text-[11px] text-emeraldMed">
+              PUBLIC HEALTH AI &middot; BHASHINI + WHATSAPP
+            </span>
+            <span class="font-mono text-xs text-slate-300">MULTILINGUAL TRIAGE</span>
+          </div>
+          <h3 class="font-serif text-2xl font-bold text-white mb-2">
+            Vernacular WhatsApp Pediatric Developmental Milestone Screening Bot
+          </h3>
+          <p class="text-slate-300 text-sm leading-relaxed mb-4">
+            Voice-enabled screening assistant integrating Trivandrum Developmental Screening Chart (TDSC), M-CHAT-R/F autism screening, and India's BHASHINI speech/translation APIs to empower frontline caregivers in regional languages.
+          </p>
+        </div>
+        <div class="pt-4 border-t border-slate-800/90 flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-slate-400">
+          <span>Co-built with Rakshnna</span>
+          <span class="text-emeraldMed">TDSC + M-CHAT-R/F</span>
+        </div>
+      </article>
+
+      <!-- Project 4 -->
+      <article class="glass-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <span class="px-2.5 py-1 rounded-md bg-purple-500/15 border border-purple-400/30 font-mono text-[11px] text-purple-300">
+              CLINICAL DECISION SCIENCE
+            </span>
+            <span class="font-mono text-xs text-slate-300">OBSERVATIONAL</span>
+          </div>
+          <h3 class="font-serif text-2xl font-bold text-white mb-2">
+            Pre-OPD AI Self-Diagnosis &amp; Physician Diagnostic Reasoning Study
+          </h3>
+          <p class="text-slate-300 text-sm leading-relaxed mb-4">
+            Investigating anchoring bias, diagnostic accuracy, and consultation workflows when outpatient visitors present pre-visit LLM symptom assessments alongside Ayushman Bharat Health Account (ABHA) digital health records.
+          </p>
+        </div>
+        <div class="pt-4 border-t border-slate-800/90 flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-slate-400">
+          <span>Outpatient Clinical Audit</span>
+          <span class="text-purple-300">JNMC Belagavi</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Interactive Cac-prescreen Prototype Output Preview -->
+  <section id="workbench" class="py-16 bg-slateDeep/50 border-y border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-cyanMed">Prototype Output &mdash; Pre-Validation Pipeline</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mt-1">Interactive Cac-prescreen Report Simulator</h2>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="loadCase('high')" id="caseHighBtn" class="px-3.5 py-2 rounded-lg border text-xs font-mono pill-active transition">
+            Case A: High Risk (Agatston 418)
+          </button>
+          <button type="button" onclick="loadCase('mod')" id="caseModBtn" class="px-3.5 py-2 rounded-lg border border-slate-700 text-slate-300 text-xs font-mono hover:border-gold/50 transition">
+            Case B: Moderate (Agatston 112)
+          </button>
+          <button type="button" onclick="loadCase('low')" id="caseLowBtn" class="px-3.5 py-2 rounded-lg border border-slate-700 text-slate-300 text-xs font-mono hover:border-gold/50 transition">
+            Case C: Minimal (Agatston 4)
+          </button>
+        </div>
+      </div>
+
+      <div class="glass-panel rounded-2xl p-6 sm:p-8 border border-gold/20">
+        <div class="grid lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-5 space-y-4">
+            <div class="p-4 rounded-xl bg-obsidian/90 border border-slate-800">
+              <div class="font-mono text-[11px] text-slate-400 uppercase">Opportunistic Agatston Score</div>
+              <div class="flex items-baseline gap-3 mt-1">
+                <span id="simScore" class="font-mono text-4xl font-bold text-rose-400">418.4</span>
+                <span id="simTier" class="px-2.5 py-0.5 rounded bg-rose-500/20 text-rose-300 font-mono text-xs">SEVERE CALCIFICATION (&gt;300)</span>
+              </div>
+              <p id="simSummary" class="text-xs text-slate-300 mt-3 leading-relaxed">
+                Multi-vessel LAD + RCA calcified plaque detected on routine non-gated thoracic CT (3.0 mm slice thickness, motion-compensated kernel). Recommend formal cardiology risk stratification and lipid-lowering evaluation.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 font-mono text-xs">
+              <div class="p-3.5 rounded-xl bg-obsidian/70 border border-slate-800">
+                <span class="text-slate-400 block text-[10px]">ASCENDING AORTA</span>
+                <span id="simAorta" class="text-white font-semibold text-sm mt-0.5 block">41.2 mm (Ectasia)</span>
+              </div>
+              <div class="p-3.5 rounded-xl bg-obsidian/70 border border-slate-800">
+                <span class="text-slate-400 block text-[10px]">PA / AORTA RATIO</span>
+                <span id="simPa" class="text-cyanMed font-semibold text-sm mt-0.5 block">0.94 (Normal)</span>
+              </div>
+              <div class="p-3.5 rounded-xl bg-obsidian/70 border border-slate-800">
+                <span class="text-slate-400 block text-[10px]">L1 VERTEBRAL BMD</span>
+                <span id="simBmd" class="text-amber-300 font-semibold text-sm mt-0.5 block">108 HU (Osteopenic)</span>
+              </div>
+              <div class="p-3.5 rounded-xl bg-obsidian/70 border border-slate-800">
+                <span class="text-slate-400 block text-[10px]">HEPATIC ATTENUATION</span>
+                <span id="simLiver" class="text-emeraldMed font-semibold text-sm mt-0.5 block">54 HU (No Steatosis)</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 space-y-3">
+            <div class="font-mono text-xs uppercase tracking-wider text-gold mb-2">
+              10-Biomarker Opportunistic Extraction Panel (Non-Gated Chest CT)
+            </div>
+            <div id="biomarkerBars" class="space-y-3"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Grants, Fellowships & Honours -->
+  <section id="honours" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="mb-12">
+      <span class="font-mono text-xs uppercase tracking-widest text-gold">Recognition &amp; Competitive Funding</span>
+      <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mt-1">Grants, Fellowships &amp; Academic Honours</h2>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- 1. KAHER Vice-Chancellor's Grant -->
+      <div class="glass-card rounded-2xl p-6 border-t-2 border-t-gold">
+        <div class="font-mono text-xs text-gold mb-2">COMPETITIVE INSTITUTIONAL GRANT</div>
+        <h3 class="font-serif text-xl font-bold text-white mb-2">
+          KAHER Vice-Chancellor's Undergraduate Research Grant
+        </h3>
+        <p class="text-slate-300 text-sm leading-relaxed">
+          Awarded by KLE Academy of Higher Education and Research to fund clinical psychophysiological and neuro-cognitive profiling in Type 2 Diabetes Mellitus.
+        </p>
+      </div>
+
+      <!-- 2. ICMR-STS -->
+      <div class="glass-card rounded-2xl p-6 border-t-2 border-t-cyanMed">
+        <div class="font-mono text-xs text-cyanMed mb-2">NATIONAL RESEARCH FELLOWSHIP</div>
+        <h3 class="font-serif text-xl font-bold text-white mb-2">
+          ICMR Short-Term Studentship (STS2026-18160)
+        </h3>
+        <p class="text-slate-300 text-sm leading-relaxed">
+          Selected by the Indian Council of Medical Research for undergraduate biomedical investigation integrating autonomic HRV and computerized cognitive testing.
+        </p>
+      </div>
+
+      <!-- 3. TU Dresden Research Fellowship -->
+      <div class="glass-card rounded-2xl p-6 border-t-2 border-t-emeraldMed">
+        <div class="font-mono text-xs text-emeraldMed mb-2">INTERNATIONAL VISITING FELLOWSHIP</div>
+        <h3 class="font-serif text-xl font-bold text-white mb-2">
+          TU Dresden Research Fellowship (Germany)
+        </h3>
+        <p class="text-slate-300 text-sm leading-relaxed">
+          Accepted for a translational metabolic &amp; clinical research visit at Universitätsklinikum Carl Gustav Carus Dresden (UKD) under Prof. Stephan Bornstein.
+        </p>
+      </div>
+
+      <!-- 4. MedEngage Scholarship -->
+      <div class="glass-card rounded-2xl p-6 border-t-2 border-t-goldLight">
+        <div class="font-mono text-xs text-goldLight mb-2">NATIONAL MEDICAL MERIT SCHOLARSHIP</div>
+        <h3 class="font-serif text-xl font-bold text-white mb-2">
+          MedEngage Scholarship Awardee
+        </h3>
+        <p class="text-slate-300 text-sm leading-relaxed">
+          Recognized nationally for academic distinction, early undergraduate clinical research leadership, and medical innovation in India.
+        </p>
+      </div>
+
+      <!-- 5. 7+ Best Oral Presentations -->
+      <div class="glass-card rounded-2xl p-6 border-t-2 border-t-gold">
+        <div class="font-mono text-xs text-gold mb-2">SCIENTIFIC COMMUNICATION &middot; 7+ AWARDS</div>
+        <h3 class="font-serif text-xl font-bold text-white mb-2">
+          7+ Best Oral Presentation Awards
+        </h3>
+        <p class="text-slate-300 text-sm leading-relaxed">
+          1st Prize Oral Presentation at VEDAM 2026 (KMC Manipal), Invited Oral Presenter at 10th International Diabetes Summit (Pune), JSS Medical College (Mysuru), and national conferences.
+        </p>
+      </div>
+
+      <!-- 6. National Poster & Parliamentary Debate Honours -->
+      <div class="glass-card rounded-2xl p-6 border-t-2 border-t-cyanMed">
+        <div class="font-mono text-xs text-cyanMed mb-2">NATIONAL CONFERENCES &amp; LEADERSHIP</div>
+        <h3 class="font-serif text-xl font-bold text-white mb-2">
+          RSSDI 2026 Poster Prize, ISPAD &amp; MedManthan Awards
+        </h3>
+        <p class="text-slate-300 text-sm leading-relaxed">
+          3rd Prize Poster at 54th Annual Conference of RSSDI 2026, ISPAD 52nd Annual Conference (Rio de Janeiro) ePoster presenter, and Best Poster + Best Debater at IMA MSN Jigyasa.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Clinical Governance & Dual-Specialty Mentorship -->
+  <section id="governance" class="py-16 bg-slateDeep/40 border-t border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-10">
+        <span class="font-mono text-xs uppercase tracking-widest text-emeraldMed">Clinical Oversight &amp; Validation Governance</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mt-1">Faculty Mentorship at JNMC, KAHER</h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="glass-card rounded-2xl p-6">
+          <div class="font-mono text-xs text-gold uppercase mb-1">Radiology Mentor &middot; Cac-prescreen</div>
+          <h3 class="font-serif text-2xl font-bold text-white">Dr. Pradeepgoud Patil</h3>
+          <p class="text-xs font-mono text-slate-400 mt-1">Professor &amp; Former Head, Dept. of Radiology, JNMC</p>
+          <p class="text-slate-300 text-sm mt-3 leading-relaxed">
+            Guides thoracic CT imaging protocol curation, paired non-gated/gated scan benchmarking, and blinded radiologist concordance validation.
+          </p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6">
+          <div class="font-mono text-xs text-cyanMed uppercase mb-1">Cardiology Co-Mentor &middot; Cac-prescreen</div>
+          <h3 class="font-serif text-2xl font-bold text-white">Dr. Veeresh Manvi</h3>
+          <p class="text-xs font-mono text-slate-400 mt-1">Consultant Cardiologist, JNMC, KAHER</p>
+          <p class="text-slate-300 text-sm mt-3 leading-relaxed">
+            Advises on Agatston risk stratification cutoffs, preventive cardiology referral pathways, and clinical triage utility.
+          </p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6">
+          <div class="font-mono text-xs text-emeraldMed uppercase mb-1">Neurophysiology Guide &middot; ICMR-STS / VC Grant</div>
+          <h3 class="font-serif text-2xl font-bold text-white">Dr. Nirmala S. Anand</h3>
+          <p class="text-xs font-mono text-slate-400 mt-1">Faculty Research Guide, Dept. of Physiology, JNMC</p>
+          <p class="text-slate-300 text-sm mt-3 leading-relaxed">
+            Supervises autonomic heart rate variability acquisition, neuro-cognitive testing protocols, and Type 2 Diabetes cohort analysis.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer / Contact -->
+  <footer id="contact" class="py-12 border-t border-gold/15 bg-obsidian">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+      <div>
+        <div class="font-serif text-xl font-bold text-white">Tanmay Mutalikdesai</div>
+        <div class="font-mono text-xs text-slate-400 mt-1">
+          MBBS Student &middot; Jawaharlal Nehru Medical College (JNMC), KAHER, Belagavi, India
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center gap-4 font-mono text-xs">
+        <a href="mailto:mutalikdesaitanmay@gmail.com" class="px-4 py-2 rounded-lg border border-gold/40 text-goldLight hover:bg-gold hover:text-obsidian transition">
+          mutalikdesaitanmay@gmail.com
+        </a>
+        <a href="https://github.com/Tanmay12123" target="_blank" rel="noopener" class="px-4 py-2 rounded-lg border border-slate-700 text-slate-300 hover:border-cyanMed hover:text-cyanMed transition">
+          GitHub @Tanmay12123
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Structured Site Configuration
+    const SITE_CONFIG = {
+      investigator: "Tanmay Mutalikdesai",
+      institution: "Jawaharlal Nehru Medical College (JNMC), KAHER",
+      project: "Cac-prescreen",
+      mentors: [
+        { name: "Dr. Pradeepgoud Patil", specialty: "Radiology", role: "Primary Radiology Mentor" },
+        { name: "Dr. Veeresh Manvi", specialty: "Cardiology", role: "Cardiology Co-Mentor" },
+        { name: "Dr. Nirmala S. Anand", specialty: "Physiology", role: "ICMR-STS & VC Grant Guide" }
+      ],
+      grantsAndHonours: [
+        "KAHER Vice-Chancellor's Undergraduate Research Grant",
+        "ICMR Short-Term Studentship (STS2026-18160)",
+        "TU Dresden Research Fellowship (Prof. Stephan Bornstein)",
+        "MedEngage Scholarship",
+        "7+ Best Oral Presentation Awards (VEDAM 2026, 10th IDS Pune, JSS)",
+        "3rd Prize Poster — 54th Annual Conference of RSSDI 2026"
+      ]
+    };
+
+    // Interactive 3D-Layered Bioluminescent Particle & Neural-Cardiac Pulse Field
+    (function initHeroField() {
+      const canvas = document.getElementById('heroField');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+
+      let width = 0;
+      let height = 0;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+      let mode = 'neural'; // 'neural' | 'cardiac'
+      let pulseCount = 0;
+      let beatPhase = 0;
+
+      const pointer = { x: -9999, y: -9999, active: false };
+      const shockwaves = [];
+      const particles = [];
+      const PARTICLE_COUNT = 96;
+
+      const palette = ['#D4AF37', '#38BDF8', '#34D399', '#F3E5AB'];
+
+      function resize() {
+        const rect = canvas.getBoundingClientRect();
+        width = rect.width;
+        height = rect.height;
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function createParticles() {
+        particles.length = 0;
+        for (let i = 0; i < PARTICLE_COUNT; i++) {
+          const depth = 0.35 + Math.random() * 0.95; // 3D parallax depth
+          particles.push({
+            x: Math.random() * (width || 560),
+            y: Math.random() * (height || 380),
+            vx: (Math.random() - 0.5) * 0.65 * depth,
+            vy: (Math.random() - 0.5) * 0.65 * depth,
+            baseR: (1.6 + Math.random() * 2.2) * depth,
+            depth,
+            color: palette[i % palette.length],
+            phase: Math.random() * Math.PI * 2
+          });
+        }
+      }
+
+      function triggerShockwave(x, y) {
+        shockwaves.push({
+          x: x ?? width * 0.5,
+          y: y ?? height * 0.5,
+          r: 8,
+          maxR: Math.max(width, height) * 0.85,
+          alpha: 0.95
+        });
+        pulseCount++;
+        const waveEl = document.getElementById('hudWaveCount');
+        if (waveEl) waveEl.textContent = `PULSES: ${pulseCount}`;
+      }
+
+      canvas.addEventListener('pointermove', (e) => {
+        const rect = canvas.getBoundingClientRect();
+        pointer.x = e.clientX - rect.left;
+        pointer.y = e.clientY - rect.top;
+        pointer.active = true;
+      });
+
+      canvas.addEventListener('pointerleave', () => {
+        pointer.active = false;
+      });
+
+      canvas.addEventListener('pointerdown', (e) => {
+        const rect = canvas.getBoundingClientRect();
+        triggerShockwave(e.clientX - rect.left, e.clientY - rect.top);
+      });
+
+      const btnNeural = document.getElementById('btnModeNeural');
+      const btnCardiac = document.getElementById('btnModeCardiac');
+      const btnWave = document.getElementById('btnTriggerWave');
+      const modeLabel = document.getElementById('hudModeLabel');
+      const telemetryLabel = document.getElementById('hudTelemetry');
+
+      if (btnNeural && btnCardiac) {
+        btnNeural.addEventListener('click', () => {
+          mode = 'neural';
+          btnNeural.classList.add('pill-active');
+          btnCardiac.classList.remove('pill-active');
+          if (modeLabel) modeLabel.textContent = 'NEURAL MESH';
+          if (telemetryLabel) telemetryLabel.textContent = 'NODES: 96 · SYNAPSE: ACTIVE';
+        });
+        btnCardiac.addEventListener('click', () => {
+          mode = 'cardiac';
+          btnCardiac.classList.add('pill-active');
+          btnNeural.classList.remove('pill-active');
+          if (modeLabel) modeLabel.textContent = 'CARDIAC RHYTHM';
+          if (telemetryLabel) telemetryLabel.textContent = 'SINUS RATE: 72 BPM · QTc: 412ms';
+          triggerShockwave(width * 0.5, height * 0.5);
+        });
+      }
+
+      if (btnWave) {
+        btnWave.addEventListener('click', () => triggerShockwave(width * 0.5, height * 0.5));
+      }
+
+      function animate(now) {
+        ctx.clearRect(0, 0, width, height);
+
+        // Subtle diagnostic grid backdrop
+        ctx.strokeStyle = 'rgba(56, 189, 248, 0.045)';
+        ctx.lineWidth = 1;
+        const step = 36;
+        for (let gx = 0; gx < width; gx += step) {
+          ctx.beginPath();
+          ctx.moveTo(gx, 0);
+          ctx.lineTo(gx, height);
+          ctx.stroke();
+        }
+        for (let gy = 0; gy < height; gy += step) {
+          ctx.beginPath();
+          ctx.moveTo(0, gy);
+          ctx.lineTo(width, gy);
+          ctx.stroke();
+        }
+
+        // Cardiac mode periodic systolic pulse
+        if (mode === 'cardiac') {
+          beatPhase += 0.045;
+          if (Math.sin(beatPhase) > 0.996 && shockwaves.length < 3) {
+            shockwaves.push({
+              x: width * 0.5,
+              y: height * 0.5,
+              r: 12,
+              maxR: Math.max(width, height) * 0.72,
+              alpha: 0.65
+            });
+          }
+        }
+
+        // Update & draw shockwaves
+        for (let s = shockwaves.length - 1; s >= 0; s--) {
+          const sw = shockwaves[s];
+          sw.r += 5.5;
+          sw.alpha *= 0.962;
+          ctx.beginPath();
+          ctx.arc(sw.x, sw.y, sw.r, 0, Math.PI * 2);
+          ctx.strokeStyle = `rgba(212, 175, 55, ${sw.alpha})`;
+          ctx.lineWidth = 2;
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.arc(sw.x, sw.y, sw.r * 0.86, 0, Math.PI * 2);
+          ctx.strokeStyle = `rgba(56, 189, 248, ${sw.alpha * 0.6})`;
+          ctx.lineWidth = 1;
+          ctx.stroke();
+
+          if (sw.r > sw.maxR || sw.alpha < 0.02) {
+            shockwaves.splice(s, 1);
+          }
+        }
+
+        // Update particle positions
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          p.phase += 0.03;
+
+          if (mode === 'cardiac') {
+            const cx = width * 0.5;
+            const cy = height * 0.5;
+            const dx = p.x - cx;
+            const dy = p.y - cy;
+            const dist = Math.hypot(dx, dy) || 1;
+            const pulseForce = Math.sin(beatPhase - dist * 0.025) * 0.14 * p.depth;
+            p.vx += (dx / dist) * pulseForce * 0.18;
+            p.vy += (dy / dist) * pulseForce * 0.18;
+          }
+
+          // Magnetic cursor attraction / gentle orbit
+          if (pointer.active) {
+            const dx = pointer.x - p.x;
+            const dy = pointer.y - p.y;
+            const dist = Math.hypot(dx, dy);
+            if (dist < 165 && dist > 1) {
+              const force = ((165 - dist) / 165) * 0.038 * p.depth;
+              p.vx += (dx / dist) * force;
+              p.vy += (dy / dist) * force;
+            }
+          }
+
+          // Shockwave impulse
+          for (let s = 0; s < shockwaves.length; s++) {
+            const sw = shockwaves[s];
+            const dx = p.x - sw.x;
+            const dy = p.y - sw.y;
+            const dist = Math.hypot(dx, dy) || 1;
+            if (Math.abs(dist - sw.r) < 24) {
+              p.vx += (dx / dist) * 0.45 * p.depth;
+              p.vy += (dy / dist) * 0.45 * p.depth;
+            }
+          }
+
+          // Damping & drift
+          p.vx *= 0.975;
+          p.vy *= 0.975;
+          p.x += p.vx + Math.cos(p.phase) * 0.12 * p.depth;
+          p.y += p.vy + Math.sin(p.phase) * 0.12 * p.depth;
+
+          if (p.x < 10) { p.x = 10; p.vx *= -0.8; }
+          if (p.x > width - 10) { p.x = width - 10; p.vx *= -0.8; }
+          if (p.y < 10) { p.y = 10; p.vy *= -0.8; }
+          if (p.y > height - 10) { p.y = height - 10; p.vy *= -0.8; }
+        }
+
+        // Draw synaptic / vascular connections
+        const maxDist = mode === 'cardiac' ? 105 : 122;
+        for (let i = 0; i < particles.length; i++) {
+          for (let j = i + 1; j < particles.length; j++) {
+            const a = particles[i];
+            const b = particles[j];
+            const dist = Math.hypot(a.x - b.x, a.y - b.y);
+            if (dist < maxDist) {
+              const alpha = (1 - dist / maxDist) * 0.34 * Math.min(a.depth, b.depth);
+              ctx.beginPath();
+              ctx.moveTo(a.x, a.y);
+              ctx.lineTo(b.x, b.y);
+              ctx.strokeStyle = mode === 'cardiac'
+                ? `rgba(212, 175, 55, ${alpha})`
+                : `rgba(56, 189, 248, ${alpha})`;
+              ctx.lineWidth = 0.9;
+              ctx.stroke();
+            }
+          }
+        }
+
+        // Draw glowing nodes
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          const r = p.baseR * (1 + 0.18 * Math.sin(p.phase * 1.5));
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, r * 2.4, 0, Math.PI * 2);
+          ctx.fillStyle = p.color === '#D4AF37'
+            ? 'rgba(212, 175, 55, 0.12)'
+            : p.color === '#34D399'
+              ? 'rgba(52, 211, 153, 0.12)'
+              : 'rgba(56, 189, 248, 0.12)';
+          ctx.fill();
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
+          ctx.fillStyle = p.color;
+          ctx.fill();
+        }
+
+        requestAnimationFrame(animate);
+      }
+
+      resize();
+      createParticles();
+      window.addEventListener('resize', () => {
+        resize();
+        createParticles();
+      });
+      requestAnimationFrame(animate);
+    })();
+
+    // Interactive Cac-prescreen Report Simulator
+    const CASES = {
+      high: {
+        score: '418.4',
+        tier: 'SEVERE CALCIFICATION (>300)',
+        tierClass: 'bg-rose-500/20 text-rose-300',
+        scoreClass: 'text-rose-400',
+        summary: 'Multi-vessel LAD + RCA calcified plaque detected on routine non-gated thoracic CT (3.0 mm slice thickness, motion-compensated kernel). Recommend formal cardiology risk stratification and lipid-lowering evaluation.',
+        aorta: '41.2 mm (Ectasia)',
+        pa: '0.94 (Normal)',
+        bmd: '108 HU (Osteopenic)',
+        liver: '54 HU (No Steatosis)',
+        bars: [
+          { label: 'LAD Coronary Calcium Burden', val: '246.0 Agatston', pct: 86, color: 'bg-rose-400' },
+          { label: 'RCA + LCx Calcium Burden', val: '172.4 Agatston', pct: 68, color: 'bg-amber-400' },
+          { label: 'Thoracic Aortic Calcification', val: '612.0 Agatston', pct: 74, color: 'bg-gold' },
+          { label: 'Epicardial Adipose Tissue Volume', val: '148 cm³ (Elevated)', pct: 79, color: 'bg-cyanMed' },
+          { label: 'Emphysema Low-Attenuation Index', val: '3.2% (Normal)', pct: 18, color: 'bg-emeraldMed' }
+        ]
+      },
+      mod: {
+        score: '112.6',
+        tier: 'MODERATE PLAQUE (100–299)',
+        tierClass: 'bg-amber-500/20 text-amber-300',
+        scoreClass: 'text-amber-300',
+        summary: 'Focal proximal LAD calcification identified incidentally on non-gated oncology staging chest CT. Opportunistic preventive cardiology counseling advised.',
+        aorta: '35.8 mm (Normal)',
+        pa: '0.88 (Normal)',
+        bmd: '142 HU (Normal)',
+        liver: '38 HU (Mild Steatosis)',
+        bars: [
+          { label: 'LAD Coronary Calcium Burden', val: '88.2 Agatston', pct: 48, color: 'bg-amber-400' },
+          { label: 'RCA + LCx Calcium Burden', val: '24.4 Agatston', pct: 22, color: 'bg-gold' },
+          { label: 'Thoracic Aortic Calcification', val: '140.5 Agatston', pct: 32, color: 'bg-cyanMed' },
+          { label: 'Epicardial Adipose Tissue Volume', val: '114 cm³ (Borderline)', pct: 55, color: 'bg-amber-300' },
+          { label: 'Emphysema Low-Attenuation Index', val: '4.1% (Normal)', pct: 21, color: 'bg-emeraldMed' }
+        ]
+      },
+      low: {
+        score: '4.2',
+        tier: 'MINIMAL RISK (1–10)',
+        tierClass: 'bg-emeraldMed/20 text-emeraldMed',
+        scoreClass: 'text-emeraldMed',
+        summary: 'Trace punctate right coronary calcification on routine infectious workup chest CT. Low 10-year atherosclerotic event probability.',
+        aorta: '31.4 mm (Normal)',
+        pa: '0.82 (Normal)',
+        bmd: '176 HU (Normal)',
+        liver: '61 HU (Healthy)',
+        bars: [
+          { label: 'LAD Coronary Calcium Burden', val: '0.0 Agatston', pct: 4, color: 'bg-emeraldMed' },
+          { label: 'RCA + LCx Calcium Burden', val: '4.2 Agatston', pct: 10, color: 'bg-emeraldMed' },
+          { label: 'Thoracic Aortic Calcification', val: '0.0 Agatston', pct: 4, color: 'bg-cyanMed' },
+          { label: 'Epicardial Adipose Tissue Volume', val: '76 cm³ (Optimal)', pct: 30, color: 'bg-cyanMed' },
+          { label: 'Emphysema Low-Attenuation Index', val: '1.8% (Normal)', pct: 12, color: 'bg-emeraldMed' }
+        ]
+      }
+    };
+
+    function loadCase(key) {
+      const c = CASES[key];
+      if (!c) return;
+
+      ['High', 'Mod', 'Low'].forEach((k) => {
+        const btn = document.getElementById(`case${k}Btn`);
+        if (btn) btn.classList.toggle('pill-active', k.toLowerCase() === key);
+      });
+
+      const scoreEl = document.getElementById('simScore');
+      const tierEl = document.getElementById('simTier');
+      scoreEl.textContent = c.score;
+      scoreEl.className = `font-mono text-4xl font-bold ${c.scoreClass}`;
+      tierEl.textContent = c.tier;
+      tierEl.className = `px-2.5 py-0.5 rounded font-mono text-xs ${c.tierClass}`;
+
+      document.getElementById('simSummary').textContent = c.summary;
+      document.getElementById('simAorta').textContent = c.aorta;
+      document.getElementById('simPa').textContent = c.pa;
+      document.getElementById('simBmd').textContent = c.bmd;
+      document.getElementById('simLiver').textContent = c.liver;
+
+      const barsContainer = document.getElementById('biomarkerBars');
+      barsContainer.innerHTML = c.bars.map((b) => `
+        <div class="p-3 rounded-xl bg-obsidian/70 border border-slate-800/90">
+          <div class="flex justify-between font-mono text-xs mb-1.5">
+            <span class="text-slate-300">${b.label}</span>
+            <span class="text-white font-semibold">${b.val}</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
+            <div class="h-full rounded-full ${b.color} transition-all duration-500" style="width: ${b.pct}%"></div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    loadCase('high');
+  </script>
+</body>
+</html>
